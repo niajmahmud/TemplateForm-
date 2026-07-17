@@ -1,0 +1,63 @@
+<div class="container">
+  <button routerLink="/books/edit">+ Add Book</button>
+<div  *bookShow = "true">
+  ng if directive 
+</div>
+  <h2>Top Rated Books</h2>
+  <table>
+    <thead>
+     <ng-container *ngTemplateOutlet="bookheader">
+
+     </ng-container>
+    </thead>
+    <tbody>
+      @for (book of topRatedBooks; track book.id) {
+       <ng-container *ngTemplateOutlet="bookrow; context: {$implicit: book}">
+
+       </ng-container>
+      } @empty {
+        <ng-container *ngTemplateOutlet="nofound"></ng-container> 
+      }
+    </tbody>
+  </table>
+
+  <h2>All Books</h2>
+  <table>
+    <thead>
+     <ng-container *ngTemplateOutlet="bookheader"></ng-container>
+
+    </thead>
+    <tbody>
+      @for (book of books; track book.id) {
+         <ng-container *ngTemplateOutlet="bookrow; context: {$implicit: book}"></ng-container>
+      } @empty {
+            <ng-container *ngTemplateOutlet="nofound"></ng-container> 
+      }
+    </tbody>
+  </table>
+</div>
+
+<ng-template #nofound>
+   <tr><td class="center" colspan="4">No books found</td></tr>
+</ng-template>
+
+<ng-template #bookheader>
+
+ <tr>
+        <th>Name</th>
+        <th>Author</th>
+        <th>Category</th>
+        <th>Rating</th>
+      </tr>
+</ng-template>
+
+<ng-template #bookrow let-book>
+
+   <tr bookHighlight [rating] = "book.rating" [routerLink]="['/books/edit', book.id]">
+          <td>{{ book.name }}</td>
+          <td>{{ book.author }}</td>
+          <td>{{ book.category }}</td>
+          <td>{{ book.rating }} ★</td>
+        </tr>
+</ng-template>
+

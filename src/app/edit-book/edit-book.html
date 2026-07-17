@@ -1,0 +1,75 @@
+<div class="content">
+  <h1 #h1tag >Edit Book</h1>
+ 
+  
+ 
+  <form  #form = "ngForm" (ngSubmit) = "saveBook()">
+    <section>
+      <nav>Book Info</nav>
+      <div>
+        <input [hidden] = "true" type = "number" [(ngModel)] = "book.id"  name = "id">
+        <input placeholder="Book Name" required minlength = "3" [(ngModel)] = "book.name"  name = "bookName" #name = "ngModel"/>
+        @if(name.invalid && name.touched){
+          @if(name.errors?.['required']){
+<span class = "error">
+            Name is required
+          </span>
+          }
+          @if(name.errors?.['minlength']){
+            <span class = "error"> Atleast 3 character nedded for the book name
+
+            </span>
+          }
+
+          
+        }
+
+
+     
+        <input placeholder="Author"  [(ngModel)] = "book.author"  name = "booAuthor" />
+        <input [disabled]="true" type="date" placeholder="Published Date"  [(ngModel)] = "book.publishedYear" name = "bookDate" />
+      <!--   <input type="number" placeholder="Rating (1–5)"  [(ngModel)] = "book.rating"  name = "bookrating" />--> 
+
+        <book-rating-input required [disabled] = "true" [(ngModel)] = "book.rating"  name = "bookrating"></book-rating-input>
+      </div>
+
+    </section>
+
+    <section ngModelGroup = "publisher" #publisherGroup="ngModelGroup">
+      <nav>Publisher</nav>
+      <div>
+        <input placeholder="Publisher Name"  required [(ngModel)] = "book.publisher.publisherName"  name = "publisherName" />
+        <div class="radio">
+          
+         @for (item of PublisherType; track $index) {
+ <label><input type="radio" [value]="item.value"  required [(ngModel)] = "book.publisher.publisherType"  name = "publisherType" /> {{item.title}}</label>
+         }
+        </div> @if(publisherGroup.invalid && publisherGroup.touched){
+            <span class = "error"> please provide the publisher name and type</span>
+      }
+      </div>
+     
+    </section>
+
+    <section>
+      <nav>Category</nav>
+      <div>
+        <select [(ngModel)] = "book.category"  name = "category">
+          <option value=""  >-- Select Category --</option>
+          @for (item of bookCategories; track $index) {
+            <option [value] = "item.value">{{item.title}}</option>
+          }
+        </select>
+        <textarea placeholder="Description" [bookRestrictedWord]  = "['demo', 'hello world']" [(ngModel)] = "book.description" name = "Description" #description = "ngModel"></textarea>
+        @if(description.invalid && description.touched){
+          <span class = "error"> YOu used Restricted word {{description.errors?.['bookRestrictedWord']}}</span>
+        }
+      </div>
+    </section>
+  </form>
+
+  <div class="buttons">
+    <button class="secondary" routerLink="/books">Cancel</button>
+    <button (click)="saveBook()">Save</button>
+  </div>
+</div>

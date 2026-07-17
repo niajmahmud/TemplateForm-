@@ -1,0 +1,120 @@
+
+
+<div *ngIf = "!submitted; else thankYou">
+
+
+<div class="container" >
+  
+
+    <form class="review-form" #reviewForm = "ngForm" (ngSubmit)="submitReview(reviewForm)">
+  <h2>Product Review</h2>
+
+  <section ngGroup = "reviewr">
+
+     <div class="form-group" >
+    <label>Reviewer Name</label>
+    <input type="text" placeholder="example: niaj"  [(ngModel)]= "review.reviewer.rname" name = "rname" required minlength="3" #name = "ngModel">
+    @if (name.invalid && name.touched) {
+        @if (name.errors?.['required']) {
+             <span class = "error">
+            name is required
+        </span>
+        }
+        @if (name.errors?.['minlength']) {
+          <span class = "error">minimum 3 characters required</span>
+        }
+       
+       
+    } 
+  
+  </div>
+
+  <div class="form-group">
+    <label >Email</label>
+    <input type="email" placeholder="example: niaj@gmail.com"  [(ngModel)]= "review.reviewer.rmail" name = "rmail" #email = "ngModel" required email >
+
+     @if (email.invalid && email.touched) {
+        @if (email.errors?.['required']) {
+             <span class = "error">
+            email is required
+        </span>
+        }
+        @if (email.errors?.['email']) {
+          <span class = "error">must be valid email</span>
+        }
+       
+       
+    }
+
+  </div>
+
+
+  </section>
+ 
+  <div class="form-group">
+    <label >Rating</label>
+    <input type="number"  [(ngModel)]= "review.rrating" name = "rrating" required min = "1" max = "5" #rating = "ngModel">
+
+    @if (rating.invalid && rating.touched) {
+        @if (rating.errors?.['required']) {
+             <span class = "error">
+            rating is required
+        </span>
+        }
+        @if (rating.errors?.['min'] || rating.errors?.['max']) {
+          <span class = "error">must rate from 1 to 5</span>
+        }
+       
+       
+    }
+    
+
+  </div>
+
+  <div class="form-group">
+    <label >Review Title</label>
+    <input type="text"  [(ngModel)]= "review.rtitle" name = "rtitle" required #title = "ngModel">
+
+    
+    @if (title.invalid && title.touched) {
+       
+             <span class = "error">
+            title is required
+      </span>
+
+  }
+  </div>
+
+  <div class="form-group">
+    <label >Review Body</label>
+    <textarea rows="5"  [(ngModel)]= "review.rbody" name = "rbody" required #reviewbody = "ngModel" minlength="20"></textarea>
+      @if (reviewbody.invalid && reviewbody.touched) {
+       
+        @if (reviewbody.errors?.['minlength']) {
+          <span class = "error">review must be longer than 20 characters </span>
+        }
+       
+       
+    } 
+  </div>
+
+  <div class="form-group checkbox-group">
+   <label >Would Recommend</label> 
+   <input type="checkbox"  [(ngModel)]= "review.rrecommend" name = "rrecommend">
+  </div>
+
+  <button type="submit" [disabled] = "reviewForm.invalid">Submit Review</button>
+  
+</form>
+  
+</div>
+
+
+</div>
+
+
+<ng-template #thankYou>
+  
+    <h1>Thank you, {{review.reviewer.rname}}! Your review has been submitted</h1>
+  
+</ng-template>
